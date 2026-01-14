@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Only For You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Quicksand',sans-serif;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#fde2e4,#fff1f2);
+  overflow:hidden;
+}
+
+/* slides */
+.slide{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:30px;
+  opacity:0;
+  transition:opacity .6s ease;
+  pointer-events:none;
+}
+
+.slide.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+h1{
+  font-family:'Pacifico',cursive;
+  color:#6b3a3a;
+  font-size:2.4rem;
+  margin-bottom:15px;
+}
+
+p{
+  color:#6b3a3a;
+  font-size:1.1rem;
+  max-width:520px;
+}
+
+.next{
+  margin-top:30px;
+  cursor:pointer;
+  color:#8b4a4a;
+}
+
+/* photos */
+.photo{
+  width:240px;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.caption{
+  margin-top:8px;
+  opacity:.85;
+}
+
+/* quiz */
+.option{
+  background:#ffe4e6;
+  padding:14px;
+  margin:8px 0;
+  width:280px;
+  border-radius:14px;
+  cursor:pointer;
+}
+
+.option.correct{
+  background:#c7f9cc;
+  border:2px solid #2ecc71;
+}
+
+.option.wrong{
+  background:#ffd6d6;
+  border:2px solid #e74c3c;
+}
+
+.quizMsg{
+  margin-top:12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDES -->
+<div class="slide active">
+  <h1>Are you Shreya Kalambe? Only Shreya is allowed to access this site</h1>
+  <p>This space is only for you.</p>
+  <div class="next" onclick="goNext()">Yes →</div>
+</div>
+
+<div class="slide">
+  <h1>Hey Shreya, the sunshine of my life</h1>
+  <p>my forever babygirl</p>
+  <div class="next" onclick="goNext()">Next →</div>
+</div>
+
+<div class="slide">
+  <h1>It’s really been 2 years huh?…it still feels like dream</h1>
+  <div class="next" onclick="goNext()">Next →</div>
+</div>
+
+<div class="slide">
+  <img src="photo1.jpg" class="photo">
+  <div class="caption">Us 🤍</div>
+  <div class="next" onclick="goNext()">Next →</div>
+</div>
+
+<div class="slide">
+  <img src="photo2.jpg" class="photo">
+  <div class="caption">My forever safe place</div>
+  <div class="next" onclick="goNext()">Next →</div>
+</div>
+
+<div class="slide">
+  <img src="photo3.jpg" class="photo">
+  <div class="caption">I'll always choose you</div>
+  <div class="next" onclick="goNext()">Next →</div>
+</div>
+
+<div class="slide">
+  <img src="photo4.jpg" class="photo">
+  <div class="caption">This is where I belong</div>
+  <div class="next" onclick="goNext()">Next →</div>
+</div>
+
+<div class="slide">
+  <h1>Quick question's😊. Lets see how much u know about us.</h1>
+  <p>Where did we first met?</p>
+
+  <div class="option" onclick="answer(this,false)">Congress nagar metro station</div>
+  <div class="option" onclick="answer(this,false)">Maharajbag Zoo</div>
+  <div class="option" onclick="answer(this,true)">Sita buldi Metro station</div>
+  <div class="option" onclick="answer(this,false)">Near Mrunal restraunt</div>
+
+  <div class="quizMsg"></div>
+  <div class="next" style="display:none;" onclick="goNext()">Next →</div>
+</div>
+
+<div class="slide">
+  <h1>Another one 😌</h1>
+  <p>What was the date we started talking?</p>
+
+  <div class="option" onclick="answer(this,false)">Jan 15th 2023</div>
+  <div class="option" onclick="answer(this,true)">October 23rd 2023</div>
+  <div class="option" onclick="answer(this,false)">Jan 15th 2024</div>
+  <div class="option" onclick="answer(this,false)">October 23rd 2024</div>
+
+  <div class="quizMsg"></div>
+  <div class="next" style="display:none;" onclick="goNext()">Next →</div>
+</div>
+
+<div class="slide">
+  <h1>Be honest 😏</h1>
+  <p>What outfit were we wearing when we met for the third time?</p>
+
+  <div class="option" onclick="answer(this,false)">Purple shirt(me) and brown tshirt(you)</div>
+  <div class="option" onclick="answer(this,false)">Mint green tshirt(me and White top(you)</div>
+  <div class="option" onclick="answer(this,true)">Dark green tshirt(me) and Black top(you)</div>
+  <div class="option" onclick="answer(this,false)">Navy blue shirt(me) and Cream top(you)</div>
+
+  <div class="quizMsg"></div>
+  <div class="next" style="display:none;" onclick="goNext()">Next →</div>
+</div>
+
+<div class="slide">
+  <h1>Little memory 🥹</h1>
+  <p>What was the first thing you ate from my hands?</p>
+
+  <div class="option" onclick="answer(this,true)">Pizza</div>
+  <div class="option" onclick="answer(this,false)">Maggie</div>
+  <div class="option" onclick="answer(this,false)">Dairy milk</div>
+  <div class="option" onclick="answer(this,false)">Sandwich</div>
+
+  <div class="quizMsg"></div>
+  <div class="next" style="display:none;" onclick="goNext()">Next →</div>
+</div>
+
+<div class="slide">
+  <h1>Last one 💗</h1>
+  <p>Which meet do you think i love among all 4?</p>
+
+  <div class="option" onclick="answer(this,false)">1</div>
+  <div class="option" onclick="answer(this,false)">4</div>
+  <div class="option" onclick="answer(this,true)">3</div>
+  <div class="option" onclick="answer(this,false)">2</div>
+  <div class="option" onclick="answer(this,true)">All</div>
+
+  <div class="quizMsg"></div>
+  <div class="next" style="display:none;" onclick="goNext()">Next →</div>
+</div>
+
+<div class="slide">
+  <h1>Happy 2nd Anniversary 💖</h1>
+
+<img src="meet3.jpg" style="width:120px;border-radius:14px;box-shadow:0 8px 18px rgba(0,0,0,.15);margin:15px 0;">
+
+  <p>
+Two years ago, we didn’t know how far this would go. We didn’t know how many fights we would survive, how many misunderstandings we would sit through in silence, how many times distance would try to test us, or how many nights would end with missing each other a little too much. But somehow, through everything, we stayed. We cared even when it was hard. We chose each other even when it wasn’t easy. We grew not perfectly, not smoothly, but honestly. You became my safe place in a world that keeps changing, my calm on days that feel heavy, and my reason to believe that love isn’t about being flawless, it’s about being present. Even after all the ups and downs, even after the distance, even after the days we didn’t understand each other fully, it’s still you. It has always been you. And if I had to choose again, knowing everything we’ve been through, I would still choose us. Happy 2nd anniversary to our love, to our patience, to our growth, and to all the years we haven’t lived yet together 🤍
+  </p>
+</div>
+
+<script>
+let index = 0;
+const slides = document.querySelectorAll(".slide");
+
+function goNext(){
+  slides[index].classList.remove("active");
+  index++;
+  if(index < slides.length){
+    slides[index].classList.add("active");
+  }
+}
+
+function answer(el, correct){
+  const slide = el.parentElement;
+  const opts = slide.querySelectorAll(".option");
+  const msg = slide.querySelector(".quizMsg");
+  const next = slide.querySelector(".next");
+
+  opts.forEach(o => o.style.pointerEvents = "none");
+
+  if(correct){
+    el.classList.add("correct");
+    msg.innerText = "Correct 😊";
+  }else{
+    el.classList.add("wrong");
+    msg.innerText = "Wrong 😠";
+  }
+
+  next.style.display = "block";
+}
+</script>
+
+</body>
+</html>
